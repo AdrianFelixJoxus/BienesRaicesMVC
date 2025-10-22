@@ -1,0 +1,68 @@
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+@use "sass:color";
+
+
+.contenedor-anuncios {
+    display: flex;
+    flex-direction: column;
+    row-gap: 2rem;
+    @include m.tablet {
+        @include m.grid(3,2rem);
+    }
+}
+
+.anuncio {
+    background-color: color.adjust(v.$gris, $lightness: 5%);
+    border: 1px solid color.adjust(v.$grisOscuro, $lightness: 60%);
+    @include m.tablet {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .contenido-anuncio {
+        padding: 2rem;
+    }
+    h3, p {
+        margin: 0;
+    }
+
+    
+}
+
+  .contenido-anuncio__precio {
+        color: v.$verde;
+        font-weight: v.$bold;
+        font-size: 3rem;
+    }
+
+.contenido-anuncio__iconos-caracteristicas {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    justify-content: center;
+    li {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        img {
+            flex: 0 0 3rem;
+            margin-right: 1rem;
+            @include m.tablet {
+                flex: 0 0 2rem;
+                width: 3rem;
+            }
+            @include m.desktop {
+                flex: 0 0 4rem;
+            }
+        }
+
+        p {
+            font-weight: v.$bold;
+        }
+    }
+}
+
+.resumen-propiedad {
+    padding: 2rem;
+}

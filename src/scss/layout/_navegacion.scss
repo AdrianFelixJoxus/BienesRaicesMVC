@@ -1,0 +1,86 @@
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+.derecha {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    @include m.tablet {
+        align-items: flex-end;
+    }
+
+    .dark-mode-boton {
+        width: 3rem;
+        margin: 3rem 0 2rem 0;
+        filter: invert(100%); // Invierte el color que tenga aplicado
+        &:hover {
+            cursor: pointer;
+        }
+        @include m.tablet {
+            margin: 0 0 2rem 0;
+        }
+    }
+    
+}
+.barra {
+    display: flex;
+    flex-direction: column;
+    padding-top: 3rem;
+    align-items: center;
+    @include m.tablet {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+}
+
+.navegacion {
+
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility .3s ease-in-out ,opacity .3s linear, height 0.5s linear;
+    height: 0;
+    @include m.tablet {
+        display: flex;
+        column-gap: 2rem;
+        align-items: center;
+        opacity: 1;
+        visibility: visible;
+    }
+
+   a {
+    display: flex;
+    justify-content: center;
+    color: v.$blanco;
+    text-decoration: none;
+    font-size: 1.8rem;
+   }
+}
+
+//Menu de hamburguesa
+
+.mobile-menu {
+
+    img {
+        width: 5rem;
+    }
+    @include m.tablet {
+        display: none;
+    }
+
+}
+
+.mostrar {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+    visibility: visible;
+    height: auto;
+    @include m.tablet {
+        flex-direction: row;
+    }
+}
+
+.logotipo {
+    height: 5rem;
+}

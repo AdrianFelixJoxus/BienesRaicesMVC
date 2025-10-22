@@ -1,0 +1,51 @@
+@use "variables" as v;
+@use "mixins" as m;
+@use "sass:color";
+
+.dark-mode {
+
+    background-color: color.adjust(v.$grisOscuro, $blackness: 100%);
+
+    p,blockquote {
+        color: v.$blanco;
+    }
+    a,h1,h2,h3,h4 {
+        color: v.$gris;
+    }
+
+    .anuncio, .resumen-propiedad {
+        background-color: v.$grisOscuro;
+        border: 1px solid v.$grisOscuro;
+
+        .contenido-anuncio__precio {
+            color: v.$verde;
+        }
+        .icono {
+            filter: invert(100%);
+        }
+    }
+
+    .formulario {
+        fieldset {
+            border: 1px solid v.$gris;
+        }
+        label,
+        legend,
+        p {
+            color: v.$gris;
+        }
+
+         input:not([type="submit"]),
+         textarea,
+         select {
+            background-color: v.$grisOscuro;
+            border: 1px solid v.$grisOscuro;
+            color: v.$blanco;
+         }
+
+    }
+
+    td {
+        color: v.$gris;
+    }
+}

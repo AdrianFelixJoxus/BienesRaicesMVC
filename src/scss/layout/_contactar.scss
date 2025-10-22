@@ -1,0 +1,31 @@
+@use "../base/variables" as v;
+
+.no-webp .imagen-contacto {
+    background-image: url("/build/img/encuentra.jpg");
+}
+.webp .imagen-contacto {
+    background-image: url("/build/img/encuentra.webp");
+}
+
+.imagen-contacto {
+    background-position: center center;
+    background-size: cover;
+    padding: calc(v.$separacion * 2) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    h2 {
+        color: v.$blanco;
+        font-weight: v.$bold;
+        font-size: 4rem;
+    }
+
+    p {
+        font-size: 1.8rem;
+        color: v.$blanco;
+        padding: 0;
+        text-align: center;
+    }
+    
+}
